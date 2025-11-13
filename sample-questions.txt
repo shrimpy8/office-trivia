@@ -1,0 +1,104 @@
+Q: What is Michael Scott's middle name?
+A: Gary
+B: Kurt
+C: Jeffrey
+D: Richard
+ANSWER: A
+
+Q: What is the name of the company that buys Dunder Mifflin?
+A: Staples
+B: Sabre
+C: Michael Scott Paper Company
+D: Vance Refrigeration
+ANSWER: B
+
+Q: What does Kevin famously spill all over the office floor?
+A: Carrots
+B: Peas
+C: His famous chili
+D: Corn
+ANSWER: C
+
+Q: What is the name of Angela's cat that Dwight kills?
+A: Sprinkles
+B: Princess Lady
+C: Garbage
+D: Bandit
+ANSWER: A
+
+Q: What award does Michael Scott think is the highest honor?
+A: Nobel Prize
+B: Oscar
+C: Dundie
+D: Emmy
+ANSWER: C
+
+Q: Where did Jim and Pam get married?
+A: Niagara Falls
+B: Scranton
+C: New York
+D: Beach
+ANSWER: A
+
+Q: What is Dwight's position at Dunder Mifflin?
+A: Regional Manager
+B: Assistant Regional Manager
+C: Assistant TO the Regional Manager
+D: Sales Representative
+ANSWER: C
+
+Q: What is the name of Jan's candle company?
+A: Jan's Candles
+B: Serenity by Jan
+C: Candle by Jan
+D: Jan's Serenity
+ANSWER: B
+
+Q: What does Jim put Dwight's stapler in?
+A: Jello
+B: Pudding
+C: Yogurt
+D: Custard
+ANSWER: A
+
+Q: What is Andy Bernard's nickname for himself?
+A: The Nard Dog
+B: Big Tuna
+C: King of Acapella
+D: Baby Wawa
+ANSWER: A
+
+Q: What is the name of the improv class Michael takes?
+A: Comedy Central
+B: The Groundlings
+C: Second City
+D: No class, just watching YouTube
+ANSWER: D
+
+Q: What does Dwight grow on his beet farm?
+A: Corn
+B: Beets
+C: Wheat
+D: Soybeans
+ANSWER: B
+
+Q: What is Pam's maiden name?
+A: Beesly
+B: Halpert
+C: Martin
+D: Bratton
+ANSWER: A
+
+Q: What game does Jim invent to prank Dwight?
+A: Schrute Bucks
+B: Megadesk
+C: Altoid Roulette
+D: Geocaching
+ANSWER: B
+
+Q: Who becomes Regional Manager after Michael leaves?
+A: Jim
+B: Dwight
+C: Andy
+D: Robert California
+ANSWER: C

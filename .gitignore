@@ -1,0 +1,57 @@
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Editor Directories and Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# Node.js (if ever added in the future)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+
+# Local Environment Files
+.env
+.env.local
+.env.*.local
+
+# Build Outputs (if build process is added later)
+dist/
+build/
+*.min.js
+*.min.css
+
+# Coverage Reports
+coverage/
+.nyc_output/
+
+# Backup Files
+*.bak
+*.backup
+*~
+
+# Custom Question Files (users can add their own)
+# Uncomment if you don't want to track user-generated question files
+# custom-questions.txt
+# my-questions.txt

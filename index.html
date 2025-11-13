@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Office Trivia Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(43, 92, 138, 0.15);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 6px 30px rgba(43, 92, 138, 0.2);
+        }
+
+        /* Header */
+        h1 {
+            color: #2B5C8A;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.8em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            font-style: italic;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Phase 7: Help Section */
+        .help-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border: 2px solid #2B5C8A;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(43, 92, 138, 0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .help-header {
+            background: linear-gradient(135deg, #2B5C8A 0%, #1e4060 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .help-header:hover {
+            background: linear-gradient(135deg, #1e4060 0%, #2B5C8A 100%);
+            padding-left: 25px;
+        }
+
+        .help-header:active {
+            transform: scale(0.98);
+        }
+
+        .help-chevron {
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 1.2em;
+        }
+
+        .help-chevron.expanded {
+            transform: rotate(180deg);
+        }
+
+        .help-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+
+        .help-content.expanded {
+            max-height: 1200px;
+            padding: 25px;
+        }
+
+        .format-example {
+            background-color: #f8f9fa;
+            border-left: 4px solid #2B5C8A;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-line;
+            font-size: 14px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .download-sample-button {
+            background: linear-gradient(135deg, #D4AF37 0%, #b8941d 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .download-sample-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .download-sample-button:active {
+            transform: translateY(0);
+        }
+
+        .common-mistakes {
+            margin: 15px 0;
+        }
+
+        .common-mistakes li {
+            margin: 8px 0 8px 20px;
+            color: #c62828;
+            transition: color 0.2s;
+        }
+
+        .common-mistakes li:hover {
+            color: #d32f2f;
+        }
+
+        /* File Upload Section */
+        .upload-section {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .file-input-wrapper {
+            margin: 20px 0;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-button {
+            background: linear-gradient(135deg, #2B5C8A 0%, #1e4060 100%);
+            color: white;
+            padding: 16px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(43, 92, 138, 0.3);
+        }
+
+        .file-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(43, 92, 138, 0.4);
+        }
+
+        .file-button:active {
+            transform: translateY(-1px);
+        }
+
+        .file-name {
+            margin-top: 15px;
+            color: #2B5C8A;
+            font-style: italic;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            margin: 20px auto;
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e8e8e8;
+            border-top: 4px solid #2B5C8A;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        /* Phase 6: Settings Section */
+        .settings-section {
+            display: none;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 35px;
+            border-radius: 12px;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .settings-title {
+            color: #2B5C8A;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .setting-item {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .setting-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(43, 92, 138, 0.15);
+        }
+
+        .setting-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider {
+            background-color: #2B5C8A;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .number-input {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            width: 90px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .number-input:focus {
+            outline: none;
+            border-color: #2B5C8A;
+            box-shadow: 0 0 0 3px rgba(43, 92, 138, 0.1);
+        }
+
+        .start-quiz-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2B5C8A 0%, #1e4060 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(43, 92, 138, 0.3);
+        }
+
+        .start-quiz-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(43, 92, 138, 0.4);
+        }
+
+        .start-quiz-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Phase 8: Progress Bar */
+        .progress-container {
+            width: 100%;
+            margin-bottom: 25px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+            transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            width: 0%;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            padding: 0 10px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2B5C8A;
+            transition: all 0.3s ease;
+        }
+
+        .stat-value:hover {
+            transform: scale(1.1);
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .question-counter {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: #2B5C8A;
+            line-height: 1.5;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border-radius: 10px;
+            border-left: 5px solid #2B5C8A;
+            box-shadow: 0 2px 8px rgba(43, 92, 138, 0.1);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .options {
+            margin-bottom: 30px;
+        }
+
+        .option-button {
+            width: 100%;
+            padding: 18px 24px;
+            margin-bottom: 15px;
+            font-size: 17px;
+            text-align: left;
+            background-color: #f8f9fa;
+            border: 3px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .option-button:nth-child(1) { animation-delay: 0.1s; }
+        .option-button:nth-child(2) { animation-delay: 0.2s; }
+        .option-button:nth-child(3) { animation-delay: 0.3s; }
+        .option-button:nth-child(4) { animation-delay: 0.4s; }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #e9ecef;
+            border-color: #2B5C8A;
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 4px 12px rgba(43, 92, 138, 0.2);
+        }
+
+        .option-button:active:not(:disabled) {
+            transform: translateX(10px) scale(0.98);
+        }
+
+        .option-button.selected {
+            background-color: #d4e3f0;
+            border-color: #2B5C8A;
+        }
+
+        .option-button.correct {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border-color: #4CAF50;
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        .option-button.incorrect {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+            border-color: #f44336;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .option-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+
+        /* Feedback Message */
+        .feedback-message {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: pulse 0.6s ease-out;
+        }
+
+        .feedback-message.correct {
+            color: #4CAF50;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 2px solid #4CAF50;
+        }
+
+        .feedback-message.incorrect {
+            color: #f44336;
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px solid #f44336;
+        }
+
+        /* Next Button */
+        .next-button {
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2B5C8A 0%, #1e4060 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+            box-shadow: 0 4px 12px rgba(43, 92, 138, 0.3);
+        }
+
+        .next-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #1e4060 0%, #2B5C8A 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(43, 92, 138, 0.4);
+        }
+
+        .next-button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .next-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .next-button.finish {
+            background: linear-gradient(135deg, #D4AF37 0%, #b8941d 100%);
+            animation: pulse 1s infinite;
+        }
+
+        .next-button.finish:hover:not(:disabled) {
+            background: linear-gradient(135deg, #b8941d 0%, #D4AF37 100%);
+        }
+
+        /* Phase 5: Results Section */
+        .results-section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(43, 92, 138, 0.15);
+        }
+
+        .score-title {
+            font-size: 32px;
+            color: #2B5C8A;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .score-number {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .score-number.high {
+            color: #4CAF50;
+            text-shadow: 2px 2px 4px rgba(76, 175, 80, 0.3);
+        }
+
+        .score-number.medium {
+            color: #ff9800;
+            text-shadow: 2px 2px 4px rgba(255, 152, 0, 0.3);
+        }
+
+        .score-number.low {
+            color: #f44336;
+            text-shadow: 2px 2px 4px rgba(244, 67, 54, 0.3);
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 35px;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+            transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .score-fill.medium {
+            background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+            box-shadow: 0 0 20px rgba(255, 152, 0, 0.6);
+        }
+
+        .score-fill.low {
+            background: linear-gradient(90deg, #f44336 0%, #d32f2f 100%);
+            box-shadow: 0 0 20px rgba(244, 67, 54, 0.6);
+        }
+
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter-button {
+            padding: 12px 28px;
+            font-size: 17px;
+            font-weight: 600;
+            border: 3px solid #2B5C8A;
+            background-color: white;
+            color: #2B5C8A;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-button.active {
+            background: linear-gradient(135deg, #2B5C8A 0%, #1e4060 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .filter-button:hover {
+            background-color: #d4e3f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(43, 92, 138, 0.2);
+        }
+
+        .filter-button.active:hover {
+            background: linear-gradient(135deg, #1e4060 0%, #2B5C8A 100%);
+        }
+
+        .results-list {
+            margin-top: 30px;
+        }
+
+        .result-item {
+            padding: 25px;
+            margin-bottom: 18px;
+            background-color: #f8f9fa;
+            border-left: 5px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: slideIn 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .result-item:nth-child(odd) { animation-delay: 0.1s; }
+        .result-item:nth-child(even) { animation-delay: 0.2s; }
+
+        .result-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .result-item.correct-answer {
+            border-left-color: #4CAF50;
+        }
+
+        .result-item.incorrect-answer {
+            border-left-color: #f44336;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-question {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+            flex: 1;
+            font-size: 16px;
+        }
+
+        .expand-icon {
+            font-size: 22px;
+            color: #666;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin-left: 15px;
+        }
+
+        .expand-icon.expanded {
+            transform: rotate(180deg);
+            color: #2B5C8A;
+        }
+
+        .result-details {
+            font-size: 15px;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .result-icon {
+            font-size: 22px;
+            margin-right: 10px;
+        }
+
+        .all-options {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, margin-top 0.4s ease-out;
+        }
+
+        .all-options.expanded {
+            max-height: 500px;
+            margin-top: 20px;
+        }
+
+        .option-detail {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background-color: white;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .option-detail:hover {
+            transform: translateX(5px);
+        }
+
+        .option-detail.correct-option {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            font-weight: 600;
+        }
+
+        .option-detail.incorrect-option {
+            border-color: #f44336;
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            font-weight: 600;
+        }
+
+        .restart-button {
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2B5C8A 0%, #1e4060 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(43, 92, 138, 0.3);
+        }
+
+        .restart-button:hover {
+            background: linear-gradient(135deg, #1e4060 0%, #2B5C8A 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(43, 92, 138, 0.4);
+        }
+
+        .restart-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Error Messages */
+        .error-message {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            color: #c62828;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #c62828;
+            font-weight: 600;
+            animation: shake 0.5s;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px;
+                border-radius: 8px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .question {
+                font-size: 20px;
+                padding: 15px;
+            }
+
+            .option-button {
+                padding: 15px 18px;
+                font-size: 15px;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stat-item {
+                padding: 10px 0;
+            }
+
+            .score-number {
+                font-size: 42px;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filter-button {
+                width: 100%;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .help-content.expanded {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+            .option-button {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .score-number {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 The Office Trivia Quiz</h1>
+        <p class="subtitle">Test your knowledge of Dunder Mifflin and beyond!</p>
+
+        <!-- Upload Section -->
+        <div id="uploadSection" class="upload-section">
+            <!-- Phase 7: Help Section -->
+            <div class="help-section">
+                <div class="help-header" onclick="toggleHelp()">
+                    <span>📄 File Format Help</span>
+                    <span id="helpChevron" class="help-chevron">▼</span>
+                </div>
+                <div id="helpContent" class="help-content">
+                    <h3 style="color: #2B5C8A; margin-bottom: 15px;">Required File Format</h3>
+                    <p>Your question file must follow this exact format:</p>
+
+                    <div class="format-example">Q: What is Michael Scott's middle name?
+A: Gary
+B: Kurt
+C: Jeffrey
+D: Richard
+ANSWER: A
+
+[blank line between questions]</div>
+
+                    <h4 style="color: #2B5C8A; margin: 20px 0 10px;">Format Requirements:</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Each question starts with <code>Q:</code></li>
+                        <li>Four options labeled <code>A:</code>, <code>B:</code>, <code>C:</code>, <code>D:</code></li>
+                        <li>Correct answer indicated with <code>ANSWER: A</code> (or B, C, or D)</li>
+                        <li>Leave a blank line between each question</li>
+                    </ul>
+
+                    <h4 style="color: #c62828; margin: 20px 0 10px;">Common Mistakes to Avoid:</h4>
+                    <ul class="common-mistakes">
+                        <li>Missing colons after Q, A, B, C, D, or ANSWER</li>
+                        <li>Not providing exactly 4 options</li>
+                        <li>Invalid answer letter (must be A, B, C, or D)</li>
+                        <li>No blank line between questions</li>
+                        <li>Extra spaces or special characters</li>
+                    </ul>
+
+                    <button class="download-sample-button" onclick="downloadSampleFile()">
+                        📥 Download Sample Question File
+                    </button>
+                </div>
+            </div>
+
+            <p style="margin-bottom: 20px;">Upload a text file with your trivia questions to begin.</p>
+            <div class="file-input-wrapper">
+                <input type="file" id="fileInput" accept=".txt">
+                <button class="file-button" onclick="document.getElementById('fileInput').click()">
+                    Choose Question File
+                </button>
+            </div>
+            <div class="loading-spinner" id="loadingSpinner"></div>
+            <div id="fileName" class="file-name"></div>
+            <div id="errorMessage" class="error-message hidden"></div>
+        </div>
+
+        <!-- Phase 6: Settings Section -->
+        <div id="settingsSection" class="settings-section">
+            <h2 class="settings-title">Quiz Settings</h2>
+
+            <div class="setting-item">
+                <span class="setting-label">Randomize Question Order</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="randomizeQuestions">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Randomize Answer Options</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="randomizeAnswers">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Show Immediate Feedback</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="showFeedback" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Number of Questions</span>
+                <input type="number" id="questionLimit" class="number-input" min="1" value="0">
+            </div>
+
+            <button class="start-quiz-button" onclick="startQuizWithSettings()">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="quiz-section">
+            <!-- Phase 8: Progress Bar and Stats -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-label">Progress</div>
+                        <div class="stat-value" id="progressStat">0%</div>
+                    </div>
+                    <div class="stat-item" id="scoreStat" style="display: none;">
+                        <div class="stat-label">Current Score</div>
+                        <div class="stat-value" id="scoreValue">0/0 (0%)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Remaining</div>
+                        <div class="stat-value" id="remainingStat">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="questionCounter" class="question-counter"></div>
+            <div id="question" class="question"></div>
+            <div id="feedbackMessage" class="feedback-message"></div>
+            <div id="options" class="options"></div>
+            <button id="nextButton" class="next-button">Next Question</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <div class="score-display">
+                <h2 class="score-title">Quiz Complete!</h2>
+                <div id="scoreNumber" class="score-number"></div>
+                <div class="score-bar">
+                    <div id="scoreFill" class="score-fill"></div>
+                </div>
+            </div>
+
+            <button class="restart-button" onclick="restartQuiz()">Start New Quiz</button>
+
+            <!-- Phase 5: Filter Controls -->
+            <div class="filter-controls">
+                <button class="filter-button active" onclick="filterResults('all')">All Questions</button>
+                <button class="filter-button" onclick="filterResults('incorrect')">Incorrect Only</button>
+            </div>
+
+            <div id="resultsList" class="results-list"></div>
+            <button class="restart-button" onclick="restartQuiz()">Start New Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Global State
+        let questions = [];
+        let originalQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let correctCount = 0;
+        let answerSelected = false;
+        let currentFilter = 'all';
+
+        // Phase 6: Quiz Settings
+        let quizSettings = {
+            randomizeQuestions: false,
+            randomizeAnswers: false,
+            showFeedback: true,
+            questionLimit: null
+        };
+
+        // Phase 7: Toggle Help Section
+        function toggleHelp() {
+            const helpContent = document.getElementById('helpContent');
+            const chevron = document.getElementById('helpChevron');
+
+            if (helpContent.classList.contains('expanded')) {
+                helpContent.classList.remove('expanded');
+                chevron.classList.remove('expanded');
+            } else {
+                helpContent.classList.add('expanded');
+                chevron.classList.add('expanded');
+            }
+        }
+
+        // Phase 7: Download Sample File
+        function downloadSampleFile() {
+            const sampleQuestions = [
+                {q: "What is Michael Scott's middle name?", a: "Gary", b: "Kurt", c: "Jeffrey", d: "Richard", answer: "A"},
+                {q: "What is the name of the company that buys Dunder Mifflin?", a: "Staples", b: "Sabre", c: "Michael Scott Paper Company", d: "Vance Refrigeration", answer: "B"},
+                {q: "What does Kevin famously spill all over the office floor?", a: "Carrots", b: "Peas", c: "His famous chili", d: "Corn", answer: "C"},
+                {q: "What is the name of Angela's cat that Dwight kills?", a: "Sprinkles", b: "Princess Lady", c: "Garbage", d: "Bandit", answer: "A"},
+                {q: "What award does Michael Scott think is the highest honor?", a: "Nobel Prize", b: "Oscar", c: "Dundie", d: "Emmy", answer: "C"},
+                {q: "Where did Jim and Pam get married?", a: "Niagara Falls", b: "Scranton", c: "New York", d: "Beach", answer: "A"},
+                {q: "What is Dwight's position at Dunder Mifflin?", a: "Regional Manager", b: "Assistant Regional Manager", c: "Assistant TO the Regional Manager", d: "Sales Representative", answer: "C"},
+                {q: "What is the name of Jan's candle company?", a: "Jan's Candles", b: "Serenity by Jan", c: "Candle by Jan", d: "Jan's Serenity", answer: "B"},
+                {q: "What does Jim put Dwight's stapler in?", a: "Jello", b: "Pudding", c: "Yogurt", d: "Custard", answer: "A"},
+                {q: "What is Andy Bernard's nickname for himself?", a: "The Nard Dog", b: "Big Tuna", c: "King of Acapella", d: "Baby Wawa", answer: "A"}
+            ];
+
+            let fileContent = '';
+            sampleQuestions.forEach(q => {
+                fileContent += `Q: ${q.q}\n`;
+                fileContent += `A: ${q.a}\n`;
+                fileContent += `B: ${q.b}\n`;
+                fileContent += `C: ${q.c}\n`;
+                fileContent += `D: ${q.d}\n`;
+                fileContent += `ANSWER: ${q.answer}\n\n`;
+            });
+
+            const blob = new Blob([fileContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'the-office-trivia-sample.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // File Upload Handler with Loading State
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById('fileName').textContent = `Selected: ${file.name}`;
+            document.getElementById('errorMessage').classList.add('hidden');
+
+            // Show loading spinner
+            const spinner = document.getElementById('loadingSpinner');
+            spinner.classList.add('active');
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                // Simulate processing time for better UX
+                setTimeout(() => {
+                    try {
+                        const content = e.target.result;
+                        originalQuestions = parseQuestions(content);
+
+                        if (originalQuestions.length === 0) {
+                            throw new Error('No valid questions found in file.');
+                        }
+
+                        // Hide loading spinner
+                        spinner.classList.remove('active');
+
+                        // Show settings panel
+                        document.getElementById('uploadSection').style.display = 'none';
+                        document.getElementById('settingsSection').style.display = 'block';
+
+                        // Set max questions
+                        document.getElementById('questionLimit').max = originalQuestions.length;
+                        document.getElementById('questionLimit').value = originalQuestions.length;
+
+                    } catch (error) {
+                        spinner.classList.remove('active');
+                        showError(error.message + ' See File Format Help above for details.');
+                    }
+                }, 500);
+            };
+
+            reader.onerror = function() {
+                spinner.classList.remove('active');
+                showError('Error reading file. Please try again.');
+            };
+
+            reader.readAsText(file);
+        });
+
+        // Parse Questions from Text File
+        function parseQuestions(text) {
+            const parsed = [];
+            const lines = text.split('\n');
+            let currentQuestion = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+
+                if (line.startsWith('Q:')) {
+                    if (currentQuestion && currentQuestion.options.length === 4 && currentQuestion.correctAnswer !== null) {
+                        parsed.push(currentQuestion);
+                    }
+                    currentQuestion = {
+                        question: line.substring(2).trim(),
+                        options: [],
+                        correctAnswer: null,
+                        originalOptions: []
+                    };
+                } else if (line.startsWith('A:') && currentQuestion) {
+                    currentQuestion.options[0] = line.substring(2).trim();
+                } else if (line.startsWith('B:') && currentQuestion) {
+                    currentQuestion.options[1] = line.substring(2).trim();
+                } else if (line.startsWith('C:') && currentQuestion) {
+                    currentQuestion.options[2] = line.substring(2).trim();
+                } else if (line.startsWith('D:') && currentQuestion) {
+                    currentQuestion.options[3] = line.substring(2).trim();
+                } else if (line.startsWith('ANSWER:') && currentQuestion) {
+                    const answer = line.substring(7).trim().toUpperCase();
+                    const answerMap = { 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+                    currentQuestion.correctAnswer = answerMap[answer];
+                }
+            }
+
+            if (currentQuestion && currentQuestion.options.length === 4 && currentQuestion.correctAnswer !== null) {
+                parsed.push(currentQuestion);
+            }
+
+            // Store original options for each question
+            parsed.forEach(q => {
+                q.originalOptions = [...q.options];
+            });
+
+            return parsed;
+        }
+
+        // Phase 6: Start Quiz with Settings
+        function startQuizWithSettings() {
+            // Get settings
+            quizSettings.randomizeQuestions = document.getElementById('randomizeQuestions').checked;
+            quizSettings.randomizeAnswers = document.getElementById('randomizeAnswers').checked;
+            quizSettings.showFeedback = document.getElementById('showFeedback').checked;
+
+            const limit = parseInt(document.getElementById('questionLimit').value);
+            quizSettings.questionLimit = (limit > 0 && limit < originalQuestions.length) ? limit : null;
+
+            // Prepare questions
+            questions = JSON.parse(JSON.stringify(originalQuestions)); // Deep copy
+
+            // Randomize questions if enabled
+            if (quizSettings.randomizeQuestions) {
+                shuffleArray(questions);
+            }
+
+            // Limit questions if set
+            if (quizSettings.questionLimit) {
+                questions = questions.slice(0, quizSettings.questionLimit);
+            }
+
+            // Start quiz
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            correctCount = 0;
+
+            document.getElementById('settingsSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+
+            // Show/hide score stat based on feedback setting
+            document.getElementById('scoreStat').style.display = quizSettings.showFeedback ? 'block' : 'none';
+
+            displayQuestion();
+            updateProgress();
+        }
+
+        // Shuffle array helper
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Phase 8: Update Progress
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressStat').textContent = Math.round(progress) + '%';
+
+            const remaining = questions.length - (currentQuestionIndex + 1);
+            document.getElementById('remainingStat').textContent = remaining;
+
+            if (quizSettings.showFeedback && userAnswers.length > 0) {
+                const percentage = Math.round((correctCount / userAnswers.length) * 100);
+                document.getElementById('scoreValue').textContent = `${correctCount}/${userAnswers.length} (${percentage}%)`;
+            }
+        }
+
+        // Display Current Question
+        function displayQuestion() {
+            answerSelected = false;
+            const question = questions[currentQuestionIndex];
+
+            // Randomize answers if enabled
+            if (quizSettings.randomizeAnswers) {
+                const indices = [0, 1, 2, 3];
+                shuffleArray(indices);
+
+                const shuffledOptions = indices.map(i => question.originalOptions[i]);
+                const correctIndex = indices.indexOf(question.correctAnswer);
+
+                question.options = shuffledOptions;
+                question.correctAnswer = correctIndex;
+            }
+
+            document.getElementById('questionCounter').textContent =
+                `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+
+            document.getElementById('question').textContent = question.question;
+
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            feedbackMessage.style.display = 'none';
+            feedbackMessage.className = 'feedback-message';
+
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = `${String.fromCharCode(65 + index)}: ${option}`;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            const nextButton = document.getElementById('nextButton');
+            nextButton.style.display = 'none';
+            nextButton.disabled = true;
+
+            if (currentQuestionIndex === questions.length - 1) {
+                nextButton.textContent = 'Finish Quiz';
+                nextButton.classList.add('finish');
+            } else {
+                nextButton.textContent = 'Next Question';
+                nextButton.classList.remove('finish');
+            }
+        }
+
+        // Select Answer
+        function selectAnswer(selectedIndex) {
+            if (answerSelected) return;
+
+            answerSelected = true;
+            const question = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correctAnswer;
+
+            userAnswers.push({
+                selected: selectedIndex,
+                correct: question.correctAnswer,
+                isCorrect: isCorrect,
+                questionIndex: currentQuestionIndex
+            });
+
+            if (isCorrect) {
+                correctCount++;
+            }
+
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach((button, index) => {
+                button.disabled = true;
+
+                if (quizSettings.showFeedback) {
+                    if (index === selectedIndex) {
+                        button.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    }
+                    if (index === question.correctAnswer) {
+                        button.classList.add('correct');
+                    }
+                }
+            });
+
+            if (quizSettings.showFeedback) {
+                const feedbackMessage = document.getElementById('feedbackMessage');
+                feedbackMessage.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect!';
+                feedbackMessage.className = `feedback-message ${isCorrect ? 'correct' : 'incorrect'}`;
+                feedbackMessage.style.display = 'block';
+
+                setTimeout(() => {
+                    showNextButton();
+                }, 1500);
+            } else {
+                showNextButton();
+            }
+
+            updateProgress();
+        }
+
+        function showNextButton() {
+            const nextButton = document.getElementById('nextButton');
+            nextButton.style.display = 'block';
+            nextButton.disabled = false;
+        }
+
+        // Next Button Handler
+        document.getElementById('nextButton').addEventListener('click', function() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+                updateProgress();
+            } else {
+                showResults();
+            }
+        });
+
+        // Phase 5: Show Results with Filter
+        function showResults() {
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+
+            const total = questions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            const scoreNumber = document.getElementById('scoreNumber');
+            scoreNumber.textContent = `${correctCount}/${total} (${percentage}%)`;
+
+            if (percentage >= 80) {
+                scoreNumber.className = 'score-number high';
+            } else if (percentage >= 60) {
+                scoreNumber.className = 'score-number medium';
+            } else {
+                scoreNumber.className = 'score-number low';
+            }
+
+            const scoreFill = document.getElementById('scoreFill');
+            scoreFill.style.width = '0%';
+
+            if (percentage >= 80) {
+                scoreFill.className = 'score-fill high';
+            } else if (percentage >= 60) {
+                scoreFill.className = 'score-fill medium';
+            } else {
+                scoreFill.className = 'score-fill low';
+            }
+
+            setTimeout(() => {
+                scoreFill.style.width = `${percentage}%`;
+            }, 100);
+
+            displayResults('all');
+        }
+
+        // Phase 5: Display Results with Expand/Collapse
+        function displayResults(filter) {
+            currentFilter = filter;
+            const resultsList = document.getElementById('resultsList');
+            resultsList.innerHTML = '';
+
+            // Update filter buttons
+            document.querySelectorAll('.filter-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event?.target?.classList.add('active');
+
+            const filteredResults = filter === 'all'
+                ? questions.map((q, i) => ({question: q, answer: userAnswers[i], index: i}))
+                : questions.map((q, i) => ({question: q, answer: userAnswers[i], index: i}))
+                    .filter(item => !item.answer.isCorrect);
+
+            filteredResults.forEach((item, displayIndex) => {
+                const question = item.question;
+                const userAnswer = item.answer;
+                const originalIndex = item.index;
+
+                const resultItem = document.createElement('div');
+                resultItem.className = `result-item ${userAnswer.isCorrect ? 'correct-answer' : 'incorrect-answer'}`;
+                resultItem.id = `result-${originalIndex}`;
+
+                const icon = userAnswer.isCorrect ? '✓' : '✗';
+                const iconColor = userAnswer.isCorrect ? '#4CAF50' : '#f44336';
+
+                resultItem.innerHTML = `
+                    <div class="result-header" onclick="toggleResultExpand(${originalIndex})">
+                        <div class="result-question">
+                            <span class="result-icon" style="color: ${iconColor}">${icon}</span>
+                            <strong>Question ${originalIndex + 1}:</strong> ${question.question}
+                        </div>
+                        <span class="expand-icon" id="expand-${originalIndex}">▼</span>
+                    </div>
+                    <div class="result-details">
+                        <strong>Your answer:</strong> ${String.fromCharCode(65 + userAnswer.selected)}: ${question.options[userAnswer.selected]}
+                    </div>
+                    ${!userAnswer.isCorrect ? `
+                        <div class="result-details" style="color: #4CAF50;">
+                            <strong>Correct answer:</strong> ${String.fromCharCode(65 + userAnswer.correct)}: ${question.options[userAnswer.correct]}
+                        </div>
+                    ` : ''}
+                    <div class="all-options" id="options-${originalIndex}">
+                        ${question.options.map((opt, idx) => {
+                            let optionClass = 'option-detail';
+                            if (idx === userAnswer.correct) optionClass += ' correct-option';
+                            else if (idx === userAnswer.selected && !userAnswer.isCorrect) optionClass += ' incorrect-option';
+
+                            let label = '';
+                            if (idx === userAnswer.correct) label = ' ✓ Correct Answer';
+                            else if (idx === userAnswer.selected && !userAnswer.isCorrect) label = ' ✗ Your Answer';
+
+                            return `<div class="${optionClass}">
+                                ${String.fromCharCode(65 + idx)}: ${opt}${label}
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+
+                resultsList.appendChild(resultItem);
+            });
+        }
+
+        // Phase 5: Toggle Result Expand
+        function toggleResultExpand(index) {
+            const optionsDiv = document.getElementById(`options-${index}`);
+            const expandIcon = document.getElementById(`expand-${index}`);
+
+            if (optionsDiv.classList.contains('expanded')) {
+                optionsDiv.classList.remove('expanded');
+                expandIcon.classList.remove('expanded');
+            } else {
+                optionsDiv.classList.add('expanded');
+                expandIcon.classList.add('expanded');
+            }
+        }
+
+        // Phase 5: Filter Results
+        function filterResults(filter) {
+            displayResults(filter);
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            questions = [];
+            originalQuestions = [];
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            correctCount = 0;
+            currentFilter = 'all';
+
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('settingsSection').style.display = 'none';
+            document.getElementById('uploadSection').style.display = 'block';
+            document.getElementById('fileInput').value = '';
+            document.getElementById('fileName').textContent = '';
+
+            // Reset settings
+            document.getElementById('randomizeQuestions').checked = false;
+            document.getElementById('randomizeAnswers').checked = false;
+            document.getElementById('showFeedback').checked = true;
+
+            // Reset filter buttons
+            document.querySelectorAll('.filter-button').forEach((btn, i) => {
+                if (i === 0) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        // Show Error
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = `Error: ${message}`;
+            errorDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
