@@ -2,10 +2,11 @@
 
 A beautifully designed, interactive trivia quiz application for fans of "The Office" TV show. Built with vanilla JavaScript, featuring smooth animations, customizable quiz settings, and a polished user experience.
 
-![GitHub](https://img.shields.io/github/license/shrimpy8/office-trivia)
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat&logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat&logo=javascript&logoColor=%23F7DF1E)
-![CSS3](https://img.shields.io/badge/css3-%23157286.svg?style=flat&logo=css3&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![No Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ## ✨ Features
 
@@ -91,6 +92,14 @@ ANSWER: B
 - **Blob API** - Dynamic sample file generation
 
 **No Build Process Required** - Just open `index.html` in a browser!
+
+## 🔒 Security Features
+
+- **Content Security Policy (CSP)** - Prevents script injection attacks
+- **Client-side Only** - No server, no backend vulnerabilities
+- **Zero Dependencies** - No supply chain attack surface
+- **XSS Prevention** - Uses `.textContent` instead of `.innerHTML`
+- **Safe localStorage** - No sensitive data storage
 
 ## 🌐 Browser Compatibility
 

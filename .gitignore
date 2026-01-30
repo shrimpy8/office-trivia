@@ -1,4 +1,4 @@
-# Operating System Files
+# OS Files
 .DS_Store
 .DS_Store?
 ._*
@@ -6,52 +6,27 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
-Desktop.ini
 
-# Editor Directories and Files
-.vscode/
-.idea/
+# Editor Files
 *.swp
 *.swo
 *~
-.project
-.settings/
-.classpath
+.vscode/
+.idea/
+*.sublime-*
 
-# Node.js (if ever added in the future)
-node_modules/
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
-yarn.lock
 
 # Temporary Files
 *.tmp
 *.temp
-*.log
+.cache/
 
-# Local Environment Files
+# Environment Files
 .env
 .env.local
-.env.*.local
-
-# Build Outputs (if build process is added later)
-dist/
-build/
-*.min.js
-*.min.css
-
-# Coverage Reports
-coverage/
-.nyc_output/
-
-# Backup Files
-*.bak
-*.backup
-*~
-
-# Custom Question Files (users can add their own)
-# Uncomment if you don't want to track user-generated question files
-# custom-questions.txt
-# my-questions.txt
+.env.example
